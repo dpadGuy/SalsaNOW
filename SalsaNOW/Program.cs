@@ -138,6 +138,7 @@ namespace SalsaNOW
 
             await installs;
             await FinalBackgroundTasks.FinalTasks(globalDirectory, cts.Token);
+            await JumpIntoAction.StartAsync();
 
             try { await Task.Delay(Timeout.Infinite, cts.Token); } catch (TaskCanceledException) { }
         }
